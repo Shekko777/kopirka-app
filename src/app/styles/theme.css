@@ -1,0 +1,55 @@
+/*
+  Все цвета приложения объявлены здесь и только здесь.
+  Компоненты используют переменные (var(--color-text)), а не литералы (#3e3e3e),
+  поэтому переключение темы — это подмена значений на <html data-theme="...">,
+  без единой правки в CSS компонентов.
+*/
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1eeee;
+  --color-hover: #e2e2e2;
+
+  --color-text: #3e3e3e;
+  --color-text-muted: #a8a8a8;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #dcdcdc;
+  --color-accent: #14b1ff;
+  --color-danger: #d94f4f;
+
+  --color-success: #96d974;
+  --color-success-hover: #9cec73;
+  --color-success-soft: #e5f0e4;
+
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  --shadow-color-soft: rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #17181a;
+  --color-surface: #202226;
+  --color-surface-muted: #101113;
+  --color-hover: #2b2e33;
+
+  --color-text: #e8e8e8;
+  --color-text-muted: #8b8f96;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #33363b;
+  --color-accent: #45c3ff;
+  --color-danger: #ff7676;
+
+  --color-success: #7cc95b;
+  --color-success-hover: #8ed86c;
+  --color-success-soft: #24331f;
+
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --shadow-color-soft: rgba(0, 0, 0, 0.4);
+}

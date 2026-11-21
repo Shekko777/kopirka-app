@@ -1,0 +1,88 @@
+/* HEADER */
+.header__title {
+  margin: 0;
+  font-weight: 900;
+  padding: 20px 40px;
+  text-align: center;
+  color: var(--color-text);
+  text-shadow: 0 0 2px var(--shadow-color);
+  user-select: none;
+}
+
+.header__title-span {
+  color: var(--color-accent);
+}
+
+/* SIDEBAR */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* flex: 0 0 220px = «не растягивайся, не сжимайся, будь 220px».
+     Прямая замена связки width: 100% + max-width: 220px */
+  flex: 0 0 220px;
+  /* auto, а не hidden: когда пунктов станет больше, чем влезает,
+     список можно будет прокрутить, а не потерять */
+  overflow-y: auto;
+  box-shadow: 3px 0 15px 1px var(--shadow-color);
+  background-color: var(--color-surface-muted);
+  transition: background-color 0.2s;
+}
+
+.nav__list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__navlink {
+  text-decoration: none;
+  padding: 15px 40px;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 16px;
+  transition: background-color 0.2s, border-color 0.2s;
+  border-right: 3px solid transparent;
+  user-select: none;
+}
+
+.nav__navlink:hover {
+  background-color: var(--color-hover);
+}
+
+.nav__navlink_active,
+.nav__navlink_active:hover {
+  background-color: var(--color-surface);
+  border-right-color: var(--color-success);
+}
+
+/* theme-button */
+.sidebar__theme-toggle {
+  /* margin-top: auto съедает всё свободное место сверху и прижимает кнопку
+     к низу. Раньше тут был position: absolute — кнопка была вырвана из потока
+     и налезала на меню, если пунктов становилось много */
+  margin-top: auto;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background-color: transparent;
+  transition: transform 0.1s;
+  cursor: pointer;
+}
+
+.sidebar__theme-toggle:hover {
+  transform: scale(1.2);
+}
+
+.sidebar__theme-toggle:active {
+  transform: scale(0.65);
+}

@@ -1,0 +1,32 @@
+.info-screen {
+  /* Два способа занять всю высоту, потому что родитель бывает разный:
+     flex-grow работает внутри flex-колонки (например, внутри .macros),
+     min-height — когда экран лежит в обычном блоке (.layout__main) */
+  flex-grow: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.info-screen__title {
+  margin: 0 0 20px;
+  font-size: 37px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.info-screen__text {
+  margin: 0 0 40px;
+  font-size: 18px;
+  color: var(--color-text-muted);
+}
+
+.info-screen__link {
+  color: var(--color-accent);
+  font-weight: 500;
+  font-size: 18px;
+}

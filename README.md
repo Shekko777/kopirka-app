@@ -55,15 +55,37 @@ npm install
 ```sh
 npm start
 ``` 
+(или `npm run dev` — это то же самое)
 
-4. Перейдите по адресу `http://localhost:3000` в браузере.
+4. Перейдите по адресу `http://localhost:5173` в браузере.
 
 ---
 
 ## 📚 Используемые технологии
 
-- [React](https://react.dev/) (или укажи другой фреймворк, если используешь)
+- [React](https://react.dev/)
+- [Vite](https://vitejs.dev/) — сборщик и dev-сервер
 - [Markdown rendering library](https://github.com/remarkjs/react-markdown) для разметки подсказок
+
+---
+
+## 🗂 Структура проекта (FSD)
+
+Код в `src/` разложен по слоям [Feature-Sliced Design](https://feature-sliced.design/ru/).
+Слои зависят только от тех, что ниже: `app → pages → widgets → features → entities → shared`.
+
+| Слой | За что отвечает | В этом проекте |
+| --- | --- | --- |
+| `app/` | Сборка приложения: роутер, провайдеры, глобальные стили | `App.jsx`, `routes.jsx`, `styles/` |
+| `pages/` | Страницы — собирают всё в готовый экран | `main`, `macros`, `cards`, `links`, `error`, `not-found` |
+| `widgets/` | Крупные переиспользуемые блоки интерфейса | `root-layout` (сайдбар + каркас) |
+| `features/` | Действия пользователя | `theme` (смена темы), `add-macro` (форма макроса) |
+| `entities/` | Бизнес-сущности и их логика | `macro` (хранение, UI макроса, демо-данные) |
+| `shared/` | Код без бизнес-логики: хуки, библиотеки, UI | `hooks`, `lib`, `ui` |
+
+Абсолютные импорты вида `import ... from "entities/macro/model/useMacros"` работают
+благодаря алиасам в `vite.config.js` (для сборки) и `paths` в `jsconfig.json`
+(для подсказок в редакторе) — путь не зависит от глубины вложенности файла.
 
 ---
 
@@ -77,5 +99,3 @@ Pull Requests и Issues приветствуются!
 
 Данный проект создан исключительно в образовательных и некоммерческих целях.  
 Он предоставляется "как есть" без каких-либо гарантий.
-
----

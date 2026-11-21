@@ -1,0 +1,224 @@
+.macros {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* min-height, а не height: если макросов много, блок должен расти,
+     а не распираться изнутри с обрезанным содержимым */
+  min-height: 100%;
+}
+
+.macros-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 40px;
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.macros__title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.macros__add {
+  display: flex;
+  padding: 5px;
+  color: var(--color-text);
+  background-color: var(--color-hover);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.macros__add:hover {
+  background-color: var(--color-success-hover);
+}
+
+.macros__add:active {
+  transform: scale(0.8);
+}
+
+/* СПИСОК */
+.macros__list {
+  margin: 0 auto;
+  padding: 40px;
+  list-style: none;
+  display: grid;
+  /* Было grid-template-columns: 1fr 1fr — ровно две колонки всегда, и на
+     узком экране каждая становилась нечитаемо тонкой. auto-fill + minmax
+     означает «столько колонок по 320px и шире, сколько влезет»:
+     на широком экране их три-четыре, на телефоне одна. */
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 15px 30px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.macros__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Та же защита, что и у .layout__main: без неё длинное название
+     растянет ячейку сетки и колонки разъедутся */
+  min-width: 0;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 10px 1px var(--shadow-color-soft);
+  border-radius: 10px;
+}
+
+.macros__text {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 0 15px 20px;
+  /* Сброс вида кнопки: элемент должен выглядеть как текст, но оставаться
+     кнопкой ради доступности с клавиатуры */
+  margin: 0;
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  /* Длинное название обрезается многоточием вместо переноса */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 10px 0 0 10px;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.macros__text:hover {
+  background-color: var(--color-hover);
+}
+
+/* Точка отсчёта для выпадающего меню: оно позиционируется от кнопки,
+   а не от всей страницы, поэтому появляется точно под тремя точками */
+.macros__menu-anchor {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+}
+
+.macros__button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 15px;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text);
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.macros__button:hover {
+  background-color: var(--color-success-soft);
+}
+
+/* MACROS-MENU */
+.macros-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 5;
+  min-width: 180px;
+  margin: 5px 0 0;
+  padding: 5px;
+  list-style: none;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.macros-menu__button {
+  width: 100%;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  font: inherit;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.macros-menu__button:hover {
+  background-color: var(--color-hover);
+}
+
+.macros-menu__button_danger {
+  color: var(--color-danger);
+}
+
+/* ЗЕЛЁНЫЕ КНОПКИ ДЕЙСТВИЯ
+   Селекторы сгруппированы, чтобы один и тот же набор свойств не был
+   написан дважды. Когда таких кнопок станет больше трёх — это сигнал
+   вынести компонент shared/ui/Button. */
+.macros-empty__button,
+.macros-form__submit {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  background-color: var(--color-success);
+  color: var(--color-text-inverse);
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.05s, opacity 0.2s;
+}
+
+.macros-empty__button:hover,
+.macros-form__submit:hover:enabled {
+  box-shadow: inset 0 0 20px 2px var(--shadow-color-soft);
+}
+
+.macros-empty__button:active,
+.macros-form__submit:active:enabled {
+  transform: scale(0.96);
+}
+
+/* :disabled — состояние заблокированной кнопки, пока форма не заполнена */
+.macros-form__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ФОРМА */
+.macros-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.macros-form__label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 500;
+}
+
+.macros-form__input {
+  padding: 10px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.macros-form__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.macros-form__input_textarea {
+  /* Тянуть можно только по вертикали: по горизонтали пользователь
+     сломал бы раскладку модалки */
+  resize: vertical;
+}

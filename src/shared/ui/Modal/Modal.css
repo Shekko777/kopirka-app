@@ -1,0 +1,51 @@
+/*
+  position: fixed, а не absolute: оверлей должен закрывать весь экран
+  независимо от того, где находится и как прокручен родитель.
+  Классы вида .modal_opened больше не нужны — когда модалка закрыта,
+  компонент просто не рендерится (Modal.jsx возвращает null).
+*/
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.modal__container {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  border-radius: 20px;
+  background-color: var(--color-surface);
+  box-shadow: 0 10px 40px var(--shadow-color);
+}
+
+.modal__title {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.modal__close {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.modal__close:hover {
+  color: var(--color-text);
+}

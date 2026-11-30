@@ -7,17 +7,21 @@ import React from "react";
  * @param {({ title, text }) => void} onSubmit
  */
 
-export default function MacrosForm({ onSubmit }) {
-  const [title, setTitle] = React.useState("");
-  const [text, setText] = React.useState("");
+export default function MacrosForm({ onSubmit, macro }) {
+  const [title, setTitle] = React.useState(macro?.title || "");
+  const [text, setText] = React.useState(macro?.text || "");
+
+  const oldTitle = macro?.title;
+  const oldText = macro?.text;
 
   const isValid = title.trim() !== "" && text.trim() !== "";
+  const isOldMacro = title === oldTitle && text === oldText;
 
   function handleSubmit(event) {
     event.preventDefault();
     if (!isValid) return;
 
-    onSubmit({ title: title.trim(), text: text.trim() });
+    onSubmit({id: macro?.id, title: title.trim(), text: text.trim() });
     setTitle("");
     setText("");
   }
@@ -46,9 +50,8 @@ export default function MacrosForm({ onSubmit }) {
         />
       </label>
 
-      {/* Кнопка заблокирована, пока форма не заполнена */}
-      <button className="macros-form__submit" type="submit" disabled={!isValid}>
-        Добавить
+      <button className="macros-form__submit" type="submit" disabled={!isValid || isOldMacro}>
+        {macro ? "Сохранить" : "Добавить"}
       </button>
     </form>
   );

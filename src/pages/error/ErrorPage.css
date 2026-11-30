@@ -1,4 +1,3 @@
-/* Своя обёртка на всю высоту: эта страница рендерится вне .layout */
 .error-page {
   display: flex;
   height: 100dvh;

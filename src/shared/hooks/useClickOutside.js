@@ -7,11 +7,10 @@ import React from "react";
  * @param {React.RefObject<HTMLElement>} ref ссылка на элемент, «внутри» которого клик игнорируется
  * @param {() => void} handler что делать при клике снаружи
  */
+
 export default function useClickOutside(ref, handler) {
   const handlerRef = React.useRef(handler);
 
-  // Держим свежий колбэк в ref, чтобы эффект ниже не переподписывался
-  // на каждый рендер родителя (иначе слушатель снимался бы и вешался заново).
   React.useEffect(() => {
     handlerRef.current = handler;
   }, [handler]);
@@ -23,8 +22,6 @@ export default function useClickOutside(ref, handler) {
       }
     }
 
-    // mousedown, а не click: click успел бы «дострелить» до кнопки,
-    // которая это меню открывает, и меню тут же открылось бы снова.
     document.addEventListener("mousedown", handleDocumentPointerDown);
 
     return () => {

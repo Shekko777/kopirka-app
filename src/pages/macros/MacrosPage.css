@@ -2,8 +2,6 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  /* min-height, а не height: если макросов много, блок должен расти,
-     а не распираться изнутри с обрезанным содержимым */
   min-height: 100%;
 }
 
@@ -41,16 +39,11 @@
   transform: scale(0.8);
 }
 
-/* СПИСОК */
 .macros__list {
   margin: 0 auto;
   padding: 40px;
   list-style: none;
   display: grid;
-  /* Было grid-template-columns: 1fr 1fr — ровно две колонки всегда, и на
-     узком экране каждая становилась нечитаемо тонкой. auto-fill + minmax
-     означает «столько колонок по 320px и шире, сколько влезет»:
-     на широком экране их три-четыре, на телефоне одна. */
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 15px 30px;
   max-width: 1200px;
@@ -61,8 +54,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* Та же защита, что и у .layout__main: без неё длинное название
-     растянет ячейку сетки и колонки разъедутся */
   min-width: 0;
   background-color: var(--color-surface);
   box-shadow: 0 0 10px 1px var(--shadow-color-soft);
@@ -73,15 +64,12 @@
   flex: 1;
   min-width: 0;
   padding: 15px 0 15px 20px;
-  /* Сброс вида кнопки: элемент должен выглядеть как текст, но оставаться
-     кнопкой ради доступности с клавиатуры */
   margin: 0;
   border: none;
   background-color: transparent;
   font: inherit;
   color: inherit;
   text-align: left;
-  /* Длинное название обрезается многоточием вместо переноса */
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -94,8 +82,6 @@
   background-color: var(--color-hover);
 }
 
-/* Точка отсчёта для выпадающего меню: оно позиционируется от кнопки,
-   а не от всей страницы, поэтому появляется точно под тремя точками */
 .macros__menu-anchor {
   position: relative;
   align-self: stretch;
@@ -155,10 +141,6 @@
   color: var(--color-danger);
 }
 
-/* ЗЕЛЁНЫЕ КНОПКИ ДЕЙСТВИЯ
-   Селекторы сгруппированы, чтобы один и тот же набор свойств не был
-   написан дважды. Когда таких кнопок станет больше трёх — это сигнал
-   вынести компонент shared/ui/Button. */
 .macros-empty__button,
 .macros-form__submit {
   padding: 15px 25px;
@@ -183,7 +165,6 @@
   transform: scale(0.96);
 }
 
-/* :disabled — состояние заблокированной кнопки, пока форма не заполнена */
 .macros-form__submit:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -218,7 +199,5 @@
 }
 
 .macros-form__input_textarea {
-  /* Тянуть можно только по вертикали: по горизонтали пользователь
-     сломал бы раскладку модалки */
   resize: vertical;
 }

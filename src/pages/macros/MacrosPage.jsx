@@ -1,5 +1,4 @@
-import React from "react";
-
+import { useState, useCallback } from "react";
 import Modal from "shared/ui/Modal/Modal";
 import { PlusIcon } from "shared/ui/icons";
 import useMacros from "entities/macro/model/useMacros";
@@ -9,15 +8,20 @@ import MacrosForm from "features/add-macro/MacrosForm";
 import "./MacrosPage.css";
 
 export default function MacrosPage() {
-  // Данные и операции над ними приходят из хука
-  const { macros, addMacros, deleteMacros, fillWithDemo } = useMacros();
-  // А здесь остаётся только состояние интерфейса: открыта ли форма
-  const [isFormOpened, setIsFormOpened] = React.useState(false);
+  const { macros, addMacros, deleteMacros, updateMacros, fillWithDemo } = useMacros();
+  const [macro, setMacro] = useState(undefined);
 
-  const closeForm = React.useCallback(() => setIsFormOpened(false), []);
+  const isFormOpened = macro !== undefined;
 
-  function handleAddMacros(newMacros) {
-    addMacros(newMacros);
+  const closeForm = useCallback(() => setMacro(undefined), []);
+
+  function handleSubmit(macroItem) {
+    if(macro) {
+      updateMacros(macroItem)
+    } else {
+      addMacros(macroItem);
+    }
+
     closeForm();
   }
 
@@ -29,29 +33,24 @@ export default function MacrosPage() {
           className="macros__add"
           type="button"
           aria-label="Добавить макрос"
-          onClick={() => setIsFormOpened(true)}
+          onClick={() => setMacro(null)}
         >
           <PlusIcon />
         </button>
       </div>
 
-      {/*
-        Пустой экран показываем по самим данным. Раньше для этого был
-        отдельный флаг info, который приходилось держать в согласии со списком
-        руками — то есть два источника правды об одном и том же.
-      */}
       {macros.length === 0 ? (
-        <MacrosEmpty onGenerate={fillWithDemo} />
+        <MacrosEmpty onGenerateTestMacros={fillWithDemo} />
       ) : (
         <ul className="macros__list">
           {macros.map(({ id, title, text }) => (
-            <MacrosItem key={id} id={id} title={title} text={text} onDelete={deleteMacros} />
+            <MacrosItem key={id} id={id} title={title} text={text} onDelete={deleteMacros} onEdit={() => setMacro({id, title, text})} />
           ))}
         </ul>
       )}
 
       <Modal opened={isFormOpened} title="Новый макрос" onClose={closeForm}>
-        <MacrosForm onSubmit={handleAddMacros} />
+        <MacrosForm onSubmit={handleSubmit} macro={macro} />
       </Modal>
     </section>
   );

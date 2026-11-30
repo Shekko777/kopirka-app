@@ -1,4 +1,3 @@
-// Стиль вынесен из компонента: объект не создаётся заново на каждый рендер.
 const cardsPageStyle = { paddingLeft: 40 };
 
 export default function CardsPage() {

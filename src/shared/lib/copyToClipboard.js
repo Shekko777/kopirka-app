@@ -6,6 +6,7 @@
  * @param {string} text
  * @returns {Promise<boolean>} удалось ли скопировать
  */
+
 export default async function copyToClipboard(text) {
   try {
     await navigator.clipboard.writeText(text);

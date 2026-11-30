@@ -1,4 +1,3 @@
-// Стиль вынесен из компонента: объект не создаётся заново на каждый рендер.
 const mainPageStyle = { paddingLeft: 40 };
 
 export default function MainPage() {

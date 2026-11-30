@@ -1,7 +1,4 @@
 .info-screen {
-  /* Два способа занять всю высоту, потому что родитель бывает разный:
-     flex-grow работает внутри flex-колонки (например, внутри .macros),
-     min-height — когда экран лежит в обычном блоке (.layout__main) */
   flex-grow: 1;
   min-height: 100%;
   display: flex;

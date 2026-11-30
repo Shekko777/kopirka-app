@@ -1,19 +1,9 @@
 import { NavLink } from "react-router-dom";
-
 import { useTheme } from "features/theme/ThemeProvider";
 import { MoonIcon, SunIcon } from "shared/ui/icons";
 import "./Sidebar.css";
 
-/*
-  Пункты меню — это данные, а не разметка. Раньше здесь лежали четыре почти
-  одинаковых блока <NavLink> на 40 строк: чтобы добавить страницу, приходилось
-  копировать блок целиком и не забыть поменять в нём все три места.
-  Теперь добавить страницу — это добавить одну строку в массив.
-*/
 const NAV_ITEMS = [
-  // end: true нужен только корню. Без него "/" считается активным на всех
-  // страницах, потому что react-router подсвечивает и родительские пути,
-  // а "/" — родитель для любого адреса.
   { to: "/", label: "Главная", icon: "🏠", end: true },
   { to: "/macros", label: "Макросы", icon: "📍" },
   { to: "/cards", label: "Карточки", icon: "📚" },
@@ -21,7 +11,6 @@ const NAV_ITEMS = [
 ];
 
 export default function Sidebar() {
-  // Тема больше не хранится здесь: сайдбар только читает её и просит переключить
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -41,7 +30,6 @@ export default function Sidebar() {
               <NavLink
                 to={to}
                 end={end}
-                // className как функция: react-router сам передаёт isActive
                 className={({ isActive }) =>
                   isActive ? "nav__navlink nav__navlink_active" : "nav__navlink"
                 }

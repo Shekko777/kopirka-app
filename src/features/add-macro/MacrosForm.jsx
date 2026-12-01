@@ -1,15 +1,8 @@
-import React from "react";
-
-/**
- * Форма создания макроса. Живёт внутри Modal, но ничего о нём не знает:
- * просто отдаёт готовые данные наверх через onSubmit.
- *
- * @param {({ title, text }) => void} onSubmit
- */
+import { useState } from "react";
 
 export default function MacrosForm({ onSubmit, macro }) {
-  const [title, setTitle] = React.useState(macro?.title || "");
-  const [text, setText] = React.useState(macro?.text || "");
+  const [title, setTitle] = useState(macro?.title || "");
+  const [text, setText] = useState(macro?.text || "");
 
   const oldTitle = macro?.title;
   const oldText = macro?.text;

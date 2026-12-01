@@ -1,3 +1,4 @@
+// ИКОНКА ПЛЮСА ДЛЯ КНОПОК ДОБАВЛЕНИЯ
 export function PlusIcon({ size = 30 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 50 50" fill="none" aria-hidden="true">
@@ -7,6 +8,7 @@ export function PlusIcon({ size = 30 }) {
   );
 }
 
+// ТОЧКИ ДЛЯ КНОПОК -> ...
 export function DotsIcon() {
   return (
     <svg width="20" height="15" viewBox="0 0 50 50" fill="none" aria-hidden="true">
@@ -17,6 +19,7 @@ export function DotsIcon() {
   );
 }
 
+// ЛУНА ДЛЯ ТЕМЫ
 export function MoonIcon({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -25,6 +28,7 @@ export function MoonIcon({ size = 40 }) {
   );
 }
 
+// СОЛНЦЕ ДЛЯ ТЕМЫ
 export function SunIcon({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">

@@ -1,16 +1,14 @@
-import React from "react";
+/*
+  Хук для работы в localStorage.
+  Принимает:
+    key - ключ, в который записать.
+    initialValue - начальное значение, которое будет установлено.
+*/
 
-/**
- * useState, который переживает перезагрузку страницы.
- * Пользуются так же, как обычным useState:
- *   const [macros, setMacros] = useLocalStorage("kopirka:macros", []);
- *
- * @param {string} key ключ в localStorage
- * @param {*} initialValue значение, если в localStorage ещё ничего нет
- */
+import { useState, useEffect } from "react";
 
 export default function useLocalStorage(key, initialValue) {
-  const [value, setValue] = React.useState(() => {
+  const [value, setValue] = useState(() => {
     try {
       const stored = window.localStorage.getItem(key);
       return stored === null ? initialValue : JSON.parse(stored);
@@ -19,7 +17,8 @@ export default function useLocalStorage(key, initialValue) {
     }
   });
 
-  React.useEffect(() => {
+  // Каждый раз, когда меняется key или value - будет перезаписываться ключ в localStorage.
+  useEffect(() => {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {

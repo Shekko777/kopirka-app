@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-
 import InfoScreen from "shared/ui/InfoScreen/InfoScreen";
 
 export default function NotFoundPage() {

@@ -1,20 +1,18 @@
-import React from "react";
+/*
+  Модальное окно. Ничего не знает о том, что внутри него.
+  Передаётся:
+    1. Opened - состояние открытия
+    2. title - название модалки
+    3. onClose - функция закрытия (для крестика и Esc)
+    4. children - наполнение формы.
+*/
+
+import { useEffect} from "react";
 import { createPortal } from "react-dom";
 import "./Modal.css";
 
-/**
- * Переиспользуемое модальное окно.
- * Содержимое передаётся через children, поэтому Modal ничего не знает
- * о том, что внутри — форма макроса, подтверждение удаления или текст.
- *
- * @param {boolean} opened открыта ли модалка
- * @param {string} title заголовок окна
- * @param {() => void} onClose вызывается при Escape, клике по фону и по крестику
- * @param {React.ReactNode} children содержимое окна
- */
-
 export default function Modal({ opened, title, onClose, children }) {
-  React.useEffect(() => {
+  useEffect(() => {
     if (!opened) return;
 
     function handleKeyDown(event) {
@@ -22,13 +20,12 @@ export default function Modal({ opened, title, onClose, children }) {
     }
 
     document.addEventListener("keydown", handleKeyDown);
-
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [opened, onClose]);
 
-  if (!opened) return null;
+  if (!opened) return null; // Ничего не возвращаем, если форма не открыта.
 
   function handleOverlayMouseDown(event) {
     if (event.target === event.currentTarget) onClose();
@@ -36,13 +33,12 @@ export default function Modal({ opened, title, onClose, children }) {
 
   return createPortal(
     <div className="modal" onMouseDown={handleOverlayMouseDown}>
-      <div className="modal__container" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="modal__container" role="dialog">
         <h2 className="modal__title">{title}</h2>
         <button
           className="modal__close"
           type="button"
           onClick={onClose}
-          aria-label="Закрыть окно"
         >
           ×
         </button>

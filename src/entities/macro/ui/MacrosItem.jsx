@@ -1,16 +1,15 @@
-import React from "react";
-
+import { useRef, useCallback, useState} from "react";
 import copyToClipboard from "shared/lib/copyToClipboard";
 import useClickOutside from "shared/hooks/useClickOutside";
 import { DotsIcon } from "shared/ui/icons";
 import MacrosItemMenu from "./MacrosItemMenu";
 
 export default function MacrosItem({ id, title, text, onDelete, onEdit }) {
-  const [menuOpened, setMenuOpened] = React.useState(false);
+  const [menuOpened, setMenuOpened] = useState(false);
 
-  const menuRef = React.useRef(null);
+  const menuRef = useRef(null);
 
-  const closeMenu = React.useCallback(() => setMenuOpened(false), []);
+  const closeMenu = useCallback(() => setMenuOpened(false), []);
 
   useClickOutside(menuRef, closeMenu);
 

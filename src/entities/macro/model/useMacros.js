@@ -1,34 +1,38 @@
-import React from "react";
-
+import { useCallback } from "react";
+import { STORAGE_KEY } from "../config/keys";
 import useLocalStorage from "shared/hooks/useLocalStorage";
 import createId from "shared/lib/createId";
 import demoMacros from "./demo-macros";
-import { STORAGE_KEY } from "../config/keys";
 
 export default function useMacros() {
   const [macros, setMacros] = useLocalStorage(STORAGE_KEY, { left: [], right: [] });
 
-  const addMacros = React.useCallback(
+  // ДОБАВИТЬ МАКРОС
+  const addMacros = useCallback( 
     ({ title, text }) => {
       setMacros(current => [...current, { id: createId(), title, text }]);
     },
     [setMacros]
   );
 
-  const deleteMacros = React.useCallback(
+  // УДАЛИТЬ МАКРОС
+  const deleteMacros = useCallback( 
     (id) => {
       setMacros(current => current.filter((item) => item.id !== id));
     },
     [setMacros]
   );
 
-  const updateMacros = React.useCallback(({id, title, text}) => {
-    setMacros(current => macros.map(macro => id === macro.id ? {...macro, title, text} : macro));
+  // ОБНОВИТЬ МАКРОС
+  const updateMacros = useCallback(({id, title, text}) => {
+    setMacros(current => current.map(macro => id === macro.id ? {...macro, title, text} : macro));
   }, [setMacros]);
 
-  const fillWithDemo = React.useCallback(() => {
+  // ЗАПОЛНИТЬ ДЕМО МАКРОСЫ
+  const fillWithDemo = useCallback(() => { 
     setMacros(demoMacros);
   }, [setMacros]);
 
+  
   return { macros, addMacros, deleteMacros, updateMacros, fillWithDemo };
 }

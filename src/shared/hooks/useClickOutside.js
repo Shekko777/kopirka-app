@@ -1,25 +1,20 @@
-import React from "react";
+/*
+  Для отслеживания кликов за пределами элемента.
+  Принимает ref - элемент, и handle - действие, что сделать когда кликнули.
+*/
 
-/**
- * Вызывает handler, когда пользователь нажал мимо элемента.
- * Нужен для меню, дропдаунов и поповеров.
- *
- * @param {React.RefObject<HTMLElement>} ref ссылка на элемент, «внутри» которого клик игнорируется
- * @param {() => void} handler что делать при клике снаружи
- */
+import { useRef, useEffect } from "react";
 
 export default function useClickOutside(ref, handler) {
-  const handlerRef = React.useRef(handler);
+  const handlerRef = useRef(handler);
 
-  React.useEffect(() => {
+  useEffect(() => {
     handlerRef.current = handler;
   }, [handler]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     function handleDocumentPointerDown(event) {
-      if (ref.current && !ref.current.contains(event.target)) {
-        handlerRef.current();
-      }
+      if (ref.current && !ref.current.contains(event.target)) handlerRef.current();
     }
 
     document.addEventListener("mousedown", handleDocumentPointerDown);
